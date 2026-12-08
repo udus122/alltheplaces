@@ -15,6 +15,7 @@ class NantoBankJPSpider(LocationCloudSpider):
     api_endpoint = "https://pkg.navitime.co.jp/nantobank/api/proxy2/shop/list"
     additional_args = "&category=01.02.03"
     website_formatter = "https://pkg.navitime.co.jp/nantobank/spot/detail?code={}"
+    requires_proxy = True
 
     def post_process_feature(self, item: Feature, source_feature: dict, **kwargs) -> Iterable[Feature]:
         if not source_feature.get("categories"):

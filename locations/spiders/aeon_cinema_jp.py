@@ -14,6 +14,7 @@ class AeonCinemaJPSpider(Spider):
         "brand_wikidata": "Q11285965",
         "extras": {"brand:en": "AEON Cinema", "brand:ja": "イオンシネマ"},
     }
+    requires_proxy = True
 
     async def start(self) -> AsyncIterator[JsonRequest]:
         yield JsonRequest(url="https://www.aeoncinema.com/json/_theaters.json")

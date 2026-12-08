@@ -11,6 +11,7 @@ class TjoyJPSpider(Spider):
     name = "tjoy_jp"
     item_attributes = {"brand": "T・ジョイ", "brand_wikidata": "Q11319016"}
     start_urls = ["https://tjoy.jp/"]
+    requires_proxy = True
 
     def parse(self, response):
         for theater in response.xpath('//div[contains(@class,"theater-list")]//a[contains(@href,"tjoy.jp/")]'):
